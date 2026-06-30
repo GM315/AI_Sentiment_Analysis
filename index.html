@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Sentiment Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">SENTIMENT LABS</div>
+    <nav class="nav-menu" aria-label="주요 메뉴">
+      <a href="#">Product</a>
+      <a href="#">API</a>
+      <a href="#">Docs</a>
+      <a class="contact-link" href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main class="hero-section">
+    <section class="hero-copy">
+      <p class="eyebrow">AI TEXT ANALYSIS</p>
+      <h1>AI Sentiment Analysis</h1>
+      <p class="description">
+        입력한 문장의 감정을 AI가 분석해 긍정, 부정, 중립 결과와 신뢰도, 분석 이유를 보여줍니다.
+      </p>
+    </section>
+
+    <section class="analysis-card" aria-label="감성 분석 입력 영역">
+      <label for="sentimentInput">분석할 텍스트</label>
+      <textarea id="sentimentInput" rows="8" placeholder="예: 오늘은 일이 잘 풀려서 기분이 정말 좋아요."></textarea>
+      <p id="errorMessage" class="error-message" role="alert"></p>
+      <button id="analyzeBtn" type="button">Analyze Sentiment</button>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModalBtn" class="close-button" type="button" aria-label="결과 모달 닫기">×</button>
+      <p class="eyebrow">ANALYSIS RESULT</p>
+      <h2 id="modalTitle">감성 분석 결과</h2>
+      <div class="result-row">
+        <span>결과</span>
+        <strong id="resultLabel">-</strong>
+      </div>
+      <div class="result-row">
+        <span>신뢰도</span>
+        <strong id="resultConfidence">-</strong>
+      </div>
+      <div class="reason-box">
+        <span>분석 이유</span>
+        <p id="resultReason">-</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
